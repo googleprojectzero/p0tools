@@ -1,0 +1,32 @@
+[package]
+name = "zforge-fuzz"
+version = "0.1.0"
+edition = "2021"
+# libafl 0.15.4 requires Rust 1.87+ (edition 2024); committed Cargo.lock's uuid 1.27 uses 1.89+.
+rust-version = "1.89"
+license = "Apache-2.0"
+readme = "README.md"
+publish = false
+description = "DeflateIL coverage-guided fuzzer and external mutator for DEFLATE, zlib, and gzip decoders."
+
+[lib]
+name = "zforge_fuzz"
+path = "src/lib.rs"
+
+[[bin]]
+name = "zforge-fuzz"
+path = "src/main.rs"
+
+[[bin]]
+name = "zforge-mutator"
+path = "src/bin/zforge_mutator.rs"
+
+[workspace]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+libafl = "0.15"
+libafl_bolts = "0.15"
+# Requires >= 0.8.1 for iterative block-comment skipping and recursion-limit guards.
+ron = "0.8.1"
+serde = { version = "1", features = ["derive"] }

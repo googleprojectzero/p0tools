@@ -1,0 +1,6 @@
+/target/
+/harness/build/
+/corpus/
+/crashes/
+*.profraw
+*.profdata
